@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analyzer | Advanced LSTM Analysis</title>
+    <meta name="description" content="Analyze text sentiment with our advanced LSTM neural network model. Get accurate sentiment analysis with confidence scores.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../static/css/modern.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1 class="logo-text">Sentiment<span>Analyzer</span></h1>
+                </div>
+
+                <div class="header-badges">
+                    <div class="badge primary-badge">GROUP ED3</div>
+                    <div class="badge secondary-badge">DEEP LEARNING</div>
+                </div>
+
+                <p class="tagline">Powered by advanced LSTM neural networks for precise sentiment analysis</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Text Analysis Section -->
+            <section class="card analysis-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h2 class="card-title">Text Analysis</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="text-input" class="input-label">Enter text to analyze:</label>
+                        <textarea
+                            id="text-input"
+                            class="text-input"
+                            placeholder="Type or paste your text here to analyze sentiment... Try something like 'This product is amazing, I love it!' or 'The service was terrible, would not recommend.'"
+                        ></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button id="clear-btn" class="btn btn-secondary">
+                            <i class="fas fa-eraser"></i>
+                            <span>Clear</span>
+                        </button>
+                        <button id="translate-btn" class="btn btn-secondary">
+                            <i class="fas fa-language"></i>
+                            <span>Dịch sang tiếng Anh</span>
+                        </button>
+                        <button id="analyze-btn" class="btn btn-primary">
+                            <span>Analyze Sentiment</span>
+                            <div id="loading-spinner" class="spinner" style="display: none;"></div>
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section (Hidden initially) -->
+            <section id="result-section" class="card result-card" style="display: none;">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h2 class="card-title">Analysis Result</h2>
+                </div>
+                <div class="card-body">
+                    <div class="result-container">
+                        <div class="result-animation">
+                            <div id="sentiment-animation" class="sentiment-icon">
+                                <i id="sentiment-icon" class="fas fa-smile-beam"></i>
+                            </div>
+                        </div>
+                        <div class="result-details">
+                            <div class="sentiment-result">
+                                <span class="result-label">Sentiment:</span>
+                                <span id="sentiment-value" class="sentiment-value positive">Positive</span>
+                            </div>
+
+                            <div class="confidence-meter">
+                                <div class="confidence-header">
+                                    <span class="confidence-label">Confidence Level:</span>
+                                    <span id="confidence-value" class="confidence-value">85%</span>
+                                </div>
+                                <div class="confidence-bar-container">
+                                    <div class="confidence-bar">
+                                        <div id="confidence-fill" class="confidence-fill positive" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="analyzed-text">
+                                <div class="analyzed-text-header">
+                                    <span>Analyzed Text:</span>
+                                    <button id="processed-text-toggle" class="toggle-btn">
+                                        <span>Show preprocessing details</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                                <div class="analyzed-text-content">
+                                    <div id="original-text" class="original-text"></div>
+                                    <div id="processed-text-container" style="display: none;">
+                                        <div class="processed-text-label">Preprocessed Text:</div>
+                                        <div id="processed-text" class="processed-text"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Examples Section -->
+            <section class="card examples-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h2 class="card-title">Examples & Information</h2>
+                </div>
+                <div class="card-body">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="positive-examples">
+                            <i class="fas fa-smile"></i>
+                            <span>Positive</span>
+                        </button>
+                        <button class="tab-btn" data-tab="negative-examples">
+                            <i class="fas fa-frown"></i>
+                            <span>Negative</span>
+                        </button>
+                        <button class="tab-btn" data-tab="tricky-examples">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Tricky</span>
+                        </button>
+                        <button class="tab-btn" data-tab="limitations">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Limitations</span>
+                        </button>
+                    </div>
+
+                    <div id="positive-examples" class="tab-content active">
+                        <div class="examples-grid">
+                            <div class="example-card">This product is amazing, I love it!</div>
+                            <div class="example-card">The movie was excellent, I enjoyed every minute.</div>
+                            <div class="example-card">Great service and friendly staff.</div>
+                        </div>
+                        <div class="examples-grid" style="margin-top: 15px;">
+                            <div class="example-card">I would definitely recommend this to everyone.</div>
+                            <div class="example-card">This is the best experience I've ever had.</div>
+                            <div class="example-card">The presentation was clear and convincing.</div>
+                        </div>
+                    </div>
+
+                    <div id="negative-examples" class="tab-content">
+                        <div class="examples-grid">
+                            <div class="example-card">I don't like this product at all.</div>
+                            <div class="example-card">The quality is terrible, would not recommend.</div>
+                            <div class="example-card">I hate how this works, it's frustrating.</div>
+                        </div>
+                        <div class="examples-grid" style="margin-top: 15px;">
+                            <div class="example-card">This was a complete waste of money.</div>
+                            <div class="example-card">The worst service I've ever experienced.</div>
+                            <div class="example-card">She often criticizes others without offering constructive feedback.</div>
+                        </div>
+                    </div>
+
+                    <div id="tricky-examples" class="tab-content">
+                        <div class="examples-grid">
+                            <div class="example-card">This is not bad actually.</div>
+                            <div class="example-card">I don't like it because it hits me.</div>
+                            <div class="example-card">This is not as good as I expected.</div>
+                        </div>
+                        <div class="examples-grid" style="margin-top: 15px;">
+                            <div class="example-card">The movie wasn't bad, but it wasn't great either.</div>
+                            <div class="example-card">I wouldn't recommend this to anyone.</div>
+                            <div class="example-card">It's expensive, but worth the money.</div>
+                        </div>
+                    </div>
+
+                    <div id="limitations" class="tab-content">
+                        <div class="limitations-info">
+                            <p>Our sentiment analysis model has some limitations you should be aware of:</p>
+                            <ul class="limitations-list">
+                                <li>The model is trained on movie reviews and may not perform as well on other domains.</li>
+                                <li>Complex sentences with negation or sarcasm might be misclassified.</li>
+                                <li>The model has ~88% accuracy, which means about 1 in 8 predictions might be incorrect.</li>
+                                <li>Certain phrases like "not bad" (which is actually positive) might be misclassified as negative.</li>
+                                <li>Sentences with mixed sentiment or without clear sentiment words may be challenging.</li>
+                                <li>The model works best with English text and may not properly analyze text in other languages.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="app-footer">
+            <div class="footer-badges">
+                <div class="badge primary-badge">GROUP ED3</div>
+                <div class="badge accent-badge">LSTM NEURAL NETWORKS</div>
+                <div class="badge secondary-badge">DEEP LEARNING</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="../static/js/modern.js"></script>
+</body>
+</html>

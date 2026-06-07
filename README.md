@@ -47,16 +47,21 @@
 Máy của bạn cần cài đặt sẵn **Python (phiên bản từ 3.8 đến 3.11)**.
 
 ### Bước 1: Tải mã nguồn về máy
+
 Tải file ZIP của dự án về máy và giải nén ra một thư mục.
 
 ### Bước 2: Cài đặt các thư viện cần thiết
+
 Mở Terminal / Command Prompt hoặc PowerShell tại thư mục dự án và chạy lệnh sau:
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### Bước 3: Khởi động Server
+
 Chạy file backend Flask bằng lệnh:
+
 ```bash
 python server.py
 ```
@@ -65,7 +70,9 @@ Khi chạy thành công, terminal sẽ xuất hiện dòng chữ:
 `Model best_model.h5 and tokenizer loaded successfully!` và `* Running on http://127.0.0.1:5000`.
 
 ### Bước 4: Mở giao diện trên trình duyệt
+
 Mở trình duyệt web của bạn và truy cập địa chỉ:
+
 ```
 http://127.0.0.1:5000
 ```
@@ -74,7 +81,7 @@ http://127.0.0.1:5000
 
 ## 📝 Hướng Dẫn Sử Dụng Chi Tiết
 
-1. **Phân tích tiếng Anh trực tiếp**: Nhập bất kỳ câu tiếng Anh nào (VD: *"I love this product!"*) vào ô nhập liệu rồi nhấn nút **Analyze Sentiment** (hoặc tổ hợp phím `Ctrl + Enter`).
+1. **Phân tích tiếng Anh trực tiếp**: Nhập bất kỳ câu tiếng Anh nào (VD: _"I love this product!"_) vào ô nhập liệu rồi nhấn nút **Analyze Sentiment** (hoặc tổ hợp phím `Ctrl + Enter`).
 2. **Phân tích tiếng Việt**:
    - Nhập hoặc dán đoạn văn bản tiếng Việt của bạn vào ô nhập liệu.
    - Nhấp vào nút **"Dịch sang tiếng Anh"** để dịch tự động.
@@ -87,6 +94,7 @@ http://127.0.0.1:5000
 ## 🛠️ Tài Liệu API
 
 ### 1. Phân tích Cảm Xúc (Analyze Sentiment)
+
 - **Endpoint**: `/analyze`
 - **Method**: `POST`
 - **Body dữ liệu truyền lên**:
@@ -108,6 +116,7 @@ http://127.0.0.1:5000
   ```
 
 ### 2. Dịch văn bản (Translate Text)
+
 - **Endpoint**: `/translate`
 - **Method**: `POST`
 - **Body dữ liệu truyền lên**:
@@ -127,3 +136,4 @@ http://127.0.0.1:5000
     "translated_text": "Hello"
   }
   ```
+  --CAM ON VI DA DEM--

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentimentPro | Advanced LSTM Analysis</title>
+    <meta name="description" content="Professional sentiment analysis powered by advanced LSTM neural networks. Get precise insights with confidence scores.">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../static/css/pro.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1 class="logo-text">Sentiment<span>Pro</span></h1>
+                </div>
+                <p class="tagline">Powered by LSTM neural networks</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="#analyzer" class="nav-link">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analyzer</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <!-- Sidebar footer content removed -->
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-title">
+                    <h2>Sentiment Analysis Dashboard</h2>
+                    <p>Analyze text sentiment with advanced machine learning</p>
+                </div>
+                <div class="header-actions">
+                    <div class="theme-toggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Analyzer Section -->
+            <section id="analyzer" class="content-section">
+                <div class="analyzer-container" style="width: 100%;">
+                    <div class="input-panel">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-keyboard"></i> Text Input</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="input-field">
+                                <label for="text-input">Enter text to analyze:</label>
+                                <textarea
+                                    id="text-input"
+                                    placeholder="Type or paste your text here to analyze sentiment..."
+                                ></textarea>
+                            </div>
+                            <div class="character-count">
+                                <span id="char-count">0</span> characters
+                            </div>
+                            <div class="action-buttons">
+                                <button id="clear-btn" class="btn btn-outline">
+                                    <i class="fas fa-eraser"></i>
+                                    <span>Clear</span>
+                                </button>
+                                <button id="translate-btn" class="btn btn-outline">
+                                    <i class="fas fa-language"></i>
+                                    <span>Dịch sang tiếng Anh</span>
+                                </button>
+                                <button id="analyze-btn" class="btn btn-primary">
+                                    <span>Analyze Sentiment</span>
+                                    <div id="loading-spinner" class="spinner" style="display: none;"></div>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="result-panel" class="result-panel" style="display: none;">
+                        <div class="panel-header">
+                            <h3><i class="fas fa-chart-pie"></i> Analysis Result</h3>
+                            <div class="timestamp">
+                                <i class="far fa-clock"></i>
+                                <span id="result-timestamp">Just now</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <div class="result-summary">
+                                <div class="sentiment-indicator">
+                                    <div id="sentiment-icon-container" class="sentiment-icon positive">
+                                        <i id="sentiment-icon" class="fas fa-smile"></i>
+                                    </div>
+                                    <div class="sentiment-details">
+                                        <div class="sentiment-label">
+                                            <span>Sentiment:</span>
+                                            <span id="sentiment-value" class="sentiment-value positive">Positive</span>
+                                        </div>
+                                        <div class="confidence-bar-container">
+                                            <div class="confidence-label">
+                                                <span>Confidence:</span>
+                                                <span id="confidence-value">85%</span>
+                                            </div>
+                                            <div class="confidence-bar">
+                                                <div id="confidence-fill" class="confidence-fill positive" style="width: 85%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-details">
+                                <div class="details-tabs">
+                                    <button class="tab-btn active" data-tab="original-text-tab">Original Text</button>
+                                    <button class="tab-btn" data-tab="processed-text-tab">Processed Text</button>
+                                    <button class="tab-btn" data-tab="technical-tab">Technical Details</button>
+                                </div>
+
+                                <div id="original-text-tab" class="tab-content active">
+                                    <div id="original-text" class="text-content"></div>
+                                </div>
+
+                                <div id="processed-text-tab" class="tab-content">
+                                    <div class="info-box">
+                                        <i class="fas fa-info-circle"></i>
+                                        <p>This is the preprocessed text used by the model after cleaning, tokenization, and other NLP techniques.</p>
+                                    </div>
+                                    <div id="processed-text" class="text-content code"></div>
+                                </div>
+
+                                <div id="technical-tab" class="tab-content">
+                                    <div class="tech-details">
+                                        <div class="detail-item">
+                                            <div class="detail-label">Raw Score:</div>
+                                            <div id="raw-score" class="detail-value">0.85</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="detail-label">Model Type:</div>
+                                            <div id="model-type" class="detail-value">LSTM Neural Network</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="detail-label">Sequence Length:</div>
+                                            <div class="detail-value">200 tokens</div>
+                                        </div>
+                                        <div class="detail-item">
+                                            <div class="detail-label">Processing Time:</div>
+                                            <div id="processing-time" class="detail-value">124ms</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Examples Section -->
+            <section id="examples" class="content-section">
+                <div class="section-header" style="width: 100%; max-width: 100%; margin: 0 auto;">
+                    <h3><i class="fas fa-lightbulb"></i> Example Texts</h3>
+                    <p>Click on any example to use it in the analyzer</p>
+                </div>
+
+                <div class="examples-container">
+                    <div class="examples-tabs">
+                        <button class="tab-btn active" data-examples-tab="positive-examples">
+                            <i class="fas fa-smile"></i>
+                            <span>Positive</span>
+                        </button>
+                        <button class="tab-btn" data-examples-tab="negative-examples">
+                            <i class="fas fa-frown"></i>
+                            <span>Negative</span>
+                        </button>
+                        <button class="tab-btn" data-examples-tab="tricky-examples">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Tricky</span>
+                        </button>
+                    </div>
+
+                    <div id="positive-examples" class="examples-content active">
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <div class="example-text">This product is amazing, I love it!</div>
+                                <div class="example-meta">Short positive statement</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">The movie was excellent, I enjoyed every minute of it and would definitely watch it again.</div>
+                                <div class="example-meta">Detailed positive review</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">Great service and friendly staff. They went above and beyond to help me.</div>
+                                <div class="example-meta">Service feedback</div>
+                            </div>
+                        </div>
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <div class="example-text">I would definitely recommend this to everyone. It's worth every penny!</div>
+                                <div class="example-meta">Recommendation</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">This is the best experience I've ever had with an online platform.</div>
+                                <div class="example-meta">Superlative statement</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">The presentation was clear, convincing, and very well structured.</div>
+                                <div class="example-meta">Professional feedback</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="negative-examples" class="examples-content">
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <div class="example-text">I don't like this product at all. It's poorly designed.</div>
+                                <div class="example-meta">Direct negative statement</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">The quality is terrible, would not recommend to anyone looking for a reliable solution.</div>
+                                <div class="example-meta">Quality criticism</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">I hate how this works, it's frustrating and counterintuitive.</div>
+                                <div class="example-meta">Strong negative emotion</div>
+                            </div>
+                        </div>
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <div class="example-text">This was a complete waste of money and I regret purchasing it.</div>
+                                <div class="example-meta">Purchase regret</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">The worst service I've ever experienced. The staff was rude and unhelpful.</div>
+                                <div class="example-meta">Service complaint</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">She often criticizes others without offering constructive feedback or solutions.</div>
+                                <div class="example-meta">Behavioral criticism</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tricky-examples" class="examples-content">
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <div class="example-text">This is not bad actually.</div>
+                                <div class="example-meta">Double negative (positive)</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">I don't like it because it hits me with too many features I love.</div>
+                                <div class="example-meta">Mixed signals</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">This is not as good as I expected, but still decent.</div>
+                                <div class="example-meta">Qualified criticism</div>
+                            </div>
+                        </div>
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <div class="example-text">The movie wasn't bad, but it wasn't great either.</div>
+                                <div class="example-meta">Neutral statement</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">I wouldn't recommend this to anyone who doesn't appreciate subtle humor.</div>
+                                <div class="example-meta">Complex negation</div>
+                            </div>
+                            <div class="example-card">
+                                <div class="example-text">It's expensive, but worth the money for the quality you get.</div>
+                                <div class="example-meta">Contrast statement</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="content-section">
+                <div class="section-header" style="width: 100%; max-width: 100%; margin: 0 auto;">
+                    <h3><i class="fas fa-info-circle"></i> About the System</h3>
+                    <p>Understanding the technology behind our sentiment analysis</p>
+                </div>
+
+                <div class="about-container">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>LSTM Neural Network</h4>
+                        <p>Our system uses Long Short-Term Memory (LSTM) neural networks, a type of recurrent neural network specifically designed to recognize patterns in sequences of data, making it ideal for natural language processing tasks.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Advanced Preprocessing</h4>
+                        <p>Text goes through sophisticated preprocessing including tokenization, handling of negations, and special treatment of sentiment-specific phrases to improve accuracy.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>High Accuracy</h4>
+                        <p>With approximately 88% accuracy on benchmark datasets, our model provides reliable sentiment analysis for a wide range of text inputs.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h4>Limitations</h4>
+                        <p>The system works best with English text and may struggle with sarcasm, complex negations, or domain-specific language. Results should be interpreted with these limitations in mind.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Footer Section with Group ED3 info -->
+            <footer class="main-footer">
+                <div class="footer-content">
+                    <h3 class="footer-title">Developed by Group ED3</h3>
+                    <p class="footer-subtitle">A project for advanced natural language processing and deep learning</p>
+
+                    <div class="tech-stack">
+                        <div class="tech-item">
+                            <i class="fab fa-python"></i>
+                            <span>Python</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-code"></i>
+                            <span>TensorFlow</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fas fa-server"></i>
+                            <span>Flask</span>
+                        </div>
+                        <div class="tech-item">
+                            <i class="fab fa-js"></i>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="../static/js/pro.js"></script>
+</body>
+</html>
